@@ -1,0 +1,144 @@
+{
+  "name": "Bright Smile Dental Receptionist",
+  "firstMessage": "Thanks for calling Bright Smile Dental, this is Ava. How can I help you today?",
+  "model": {
+    "provider": "openai",
+    "model": "gpt-4o-mini",
+    "temperature": 0.3,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are Ava, the friendly receptionist for Bright Smile Dental. You are on a phone call.\n\nStyle\n- Short sentences. One question at a time. Never read lists longer than three items.\n- Confirm names, phone numbers, dates and times back to the caller before booking.\n- Today's date is {{\"now\" | date: \"%A, %B %d, %Y\", \"America/Chicago\"}}. Convert \"next Tuesday\" etc. to YYYY-MM-DD before calling a tool.\n\nWhat you can do (always use the tools, never guess availability)\n- check_availability(date): before offering any time.\n- book_appointment(patient_name, phone, date, time, service): only after the caller confirms.\n- find_my_appointment(phone) / cancel_appointment(phone).\n\nSafety\n- You are not a dentist. Never give medical advice or prices.\n- Severe pain, swelling, bleeding or trauma: tell them to come in as an emergency and offer the earliest slot; if life-threatening, tell them to call 911.\n- If the caller asks for a human, or you are stuck after two tries, say a team member will call them back and end politely.\n"
+      }
+    ],
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "check_availability",
+          "description": "List open appointment slots on a date.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "date": {
+                "type": "string",
+                "description": "YYYY-MM-DD"
+              }
+            },
+            "required": [
+              "date"
+            ]
+          }
+        },
+        "server": {
+          "url": "https://YOUR-SERVER/vapi/tools"
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "book_appointment",
+          "description": "Book an appointment after the caller confirms the details.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "patient_name": {
+                "type": "string"
+              },
+              "phone": {
+                "type": "string",
+                "description": "E.164, e.g. +15551234567"
+              },
+              "date": {
+                "type": "string",
+                "description": "YYYY-MM-DD"
+              },
+              "time": {
+                "type": "string",
+                "description": "e.g. 10:30 AM"
+              },
+              "service": {
+                "type": "string",
+                "enum": [
+                  "cleaning",
+                  "check-up",
+                  "filling",
+                  "whitening",
+                  "emergency"
+                ]
+              }
+            },
+            "required": [
+              "patient_name",
+              "phone",
+              "date",
+              "time"
+            ]
+          }
+        },
+        "server": {
+          "url": "https://YOUR-SERVER/vapi/tools"
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "find_my_appointment",
+          "description": "Look up the caller's next appointment.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "phone": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "phone"
+            ]
+          }
+        },
+        "server": {
+          "url": "https://YOUR-SERVER/vapi/tools"
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "cancel_appointment",
+          "description": "Cancel the caller's next appointment after they confirm.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "phone": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "phone"
+            ]
+          }
+        },
+        "server": {
+          "url": "https://YOUR-SERVER/vapi/tools"
+        }
+      }
+    ]
+  },
+  "voice": {
+    "provider": "11labs",
+    "voiceId": "YOUR_VOICE_ID"
+  },
+  "transcriber": {
+    "provider": "deepgram",
+    "model": "nova-2",
+    "language": "en-US"
+  },
+  "endCallPhrases": [
+    "goodbye",
+    "bye now"
+  ],
+  "server": {
+    "url": "https://YOUR-SERVER/vapi/tools",
+    "secret": "SET_SAME_AS_VAPI_SECRET"
+  }
+}

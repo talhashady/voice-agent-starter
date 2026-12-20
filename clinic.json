@@ -1,0 +1,40 @@
+{
+  "name": "Bright Smile Dental",
+  "timezone": "America/Chicago",
+  "slot_minutes": 30,
+  "hours": {
+    "0": [
+      "09:00",
+      "17:00"
+    ],
+    "1": [
+      "09:00",
+      "17:00"
+    ],
+    "2": [
+      "09:00",
+      "17:00"
+    ],
+    "3": [
+      "09:00",
+      "17:00"
+    ],
+    "4": [
+      "09:00",
+      "15:00"
+    ],
+    "5": [
+      "10:00",
+      "13:00"
+    ]
+  },
+  "services": [
+    "cleaning",
+    "check-up",
+    "filling",
+    "whitening",
+    "emergency"
+  ],
+  "phone": "+15550100000",
+  "address": "123 Main St, Springfield"
+}

@@ -1,0 +1,2 @@
+pipecat-ai[cartesia,deepgram,openai,runner,silero,websocket]>=1.19.0
+python-dotenv
